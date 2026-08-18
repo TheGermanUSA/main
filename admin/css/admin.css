@@ -1,0 +1,141 @@
+.site-cloner-wrap {
+	max-width: 1100px;
+}
+
+.site-cloner-lead {
+	max-width: 62ch;
+	color: #3c434a;
+	font-size: 14px;
+}
+
+.site-cloner-layout {
+	display: grid;
+	grid-template-columns: 1.2fr 1fr;
+	gap: 16px;
+	margin: 20px 0;
+}
+
+.site-cloner-panel {
+	background: #fff;
+	border: 1px solid #c3c4c7;
+	border-radius: 4px;
+	padding: 16px 20px 20px;
+	box-shadow: 0 1px 1px rgba(0, 0, 0, 0.04);
+}
+
+.site-cloner-panel h2,
+.site-cloner-panel h3 {
+	margin-top: 0;
+	font-size: 1.1rem;
+}
+
+.site-cloner-form .description {
+	display: block;
+	margin-top: 4px;
+}
+
+.site-cloner-form select,
+.site-cloner-form input[type="number"] {
+	min-width: 280px;
+}
+
+.site-cloner-actions {
+	display: flex;
+	gap: 8px;
+	align-items: center;
+	margin-top: 18px;
+}
+
+.site-cloner-progress-track {
+	width: 100%;
+	height: 10px;
+	background: #f0f0f1;
+	border-radius: 999px;
+	overflow: hidden;
+	margin: 8px 0 14px;
+}
+
+.site-cloner-progress-bar {
+	height: 100%;
+	width: 0;
+	background: #2271b1;
+	transition: width 0.25s ease;
+}
+
+.site-cloner-message {
+	min-height: 1.4em;
+	margin: 0 0 16px;
+}
+
+.site-cloner-stats {
+	list-style: none;
+	margin: 0;
+	padding: 0;
+	display: grid;
+	grid-template-columns: 1fr 1fr;
+	gap: 10px 16px;
+}
+
+.site-cloner-stats li {
+	display: flex;
+	justify-content: space-between;
+	gap: 12px;
+	padding: 8px 10px;
+	background: #f6f7f7;
+	border-radius: 3px;
+}
+
+.site-cloner-stats span {
+	color: #50575e;
+}
+
+.site-cloner-results-panel table {
+	width: 100%;
+	border-collapse: collapse;
+	margin: 8px 0 20px;
+}
+
+.site-cloner-results-panel th,
+.site-cloner-results-panel td {
+	text-align: left;
+	padding: 8px 10px;
+	border-bottom: 1px solid #dcdcde;
+	vertical-align: top;
+}
+
+.site-cloner-results-panel th {
+	font-weight: 600;
+}
+
+.site-cloner-help ol {
+	margin-left: 1.2em;
+}
+
+.site-cloner-error {
+	color: #b32d2e;
+}
+
+.site-cloner-status-running #stat-status {
+	color: #2271b1;
+}
+
+.site-cloner-status-completed #stat-status {
+	color: #00a32a;
+}
+
+.site-cloner-status-failed #stat-status,
+.site-cloner-status-cancelled #stat-status {
+	color: #b32d2e;
+}
+
+@media (max-width: 900px) {
+	.site-cloner-layout {
+		grid-template-columns: 1fr;
+	}
+
+	.site-cloner-form select,
+	.site-cloner-form input[type="number"] {
+		min-width: 0;
+		width: 100%;
+	}
+}
