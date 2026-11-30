@@ -4,6 +4,10 @@ Internal operating system for Uptime USA. Department managers enter numbers, exe
 
 The application is Core PHP 8.3+ and MySQL 8. It does not use Laravel or any other framework. Bootstrap 5.3.3 and Chart.js 4.4.6 are vendored under `public/assets/vendor` (both MIT).
 
+Company data stays on this server. There is no cloud upload, object storage, SaaS sync, telemetry, or outbound post of business data. KPI history, meetings, imports, and the audit log are the local MySQL database and files under `storage/`. CSV import and export are local files. Autotask, Datto RMM, Halo PSA, CRM, accounting, and HR connectors do not call external APIs.
+
+`App\Core\LocalOnly` runs at startup. The process refuses to boot if `.env` sets a cloud, telemetry, or outbound endpoint, or if application code adds an HTTP client. There is no switch to turn that guard off. Do not add cloud storage later.
+
 ## Requirements
 
 - Linux server or VPS
@@ -16,7 +20,7 @@ The application is Core PHP 8.3+ and MySQL 8. It does not use Laravel or any oth
 
 ```bash
 sudo apt update
-sudo apt install php8.3-cli php8.3-fpm php8.3-mysql php8.3-mbstring php8.3-xml php8.3-zip php8.3-curl
+sudo apt install php8.3-cli php8.3-fpm php8.3-mysql php8.3-mbstring php8.3-xml php8.3-zip
 ```
 
 Create the database and a dedicated user:
@@ -132,7 +136,7 @@ CSV import uses the same rules. Export is available as CSV and Excel from KPI Sc
 
 ## Integrations
 
-`app/Integrations` defines a connector interface. CSV is the live inbound path. Autotask, Datto RMM, Halo PSA, CRM, accounting, and HR are stub adapters: an administrator can save a source and run Test, and the test states that no vendor API is called. Upload a CSV against any saved source to record a batch. Import history is on the Integrations screen.
+`app/Integrations` defines a connector interface. CSV is the live inbound path, and the uploaded file is stored under `storage/imports` on this server. Autotask, Datto RMM, Halo PSA, CRM, accounting, and HR are stub adapters: an administrator can save a source and run Test, and the test states that no vendor API is called. A saved base URL or API key stays in MySQL and is never sent. Import history is on the Integrations screen.
 
 ## Security
 

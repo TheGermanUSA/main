@@ -13,7 +13,7 @@
     </section>
     <section class="panel">
       <h2 class="section-title">Configure a source</h2>
-      <p class="muted">Autotask, Datto RMM, Halo PSA, CRM, accounting, and HR are stubs. They do not call vendor APIs. CSV upload is the live inbound path.</p>
+      <p class="muted">Autotask, Datto RMM, Halo PSA, CRM, accounting, and HR are stubs. They do not call vendor APIs. A saved URL or key stays in this database and is never sent. CSV files are stored under storage/imports on this server.</p>
       <form method="post" action="<?= e(url('/admin/integrations')) ?>">
         <?= csrf_field() ?>
         <div class="mb-2"><input class="form-control" name="name" placeholder="Source name" required></div>

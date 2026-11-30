@@ -29,7 +29,6 @@ final class StubConnector implements Connector
 
     public function test(array $config): string
     {
-        return $this->labelName . ' is a stub adapter. External API calls are disabled. '
-            . 'Saved settings are stored for a later connector. Use CSV upload to bring measurements in now.';
+        return \App\Core\LocalOnly::vendorIdleMessage($this->labelName);
     }
 }

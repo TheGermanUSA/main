@@ -19,4 +19,5 @@ spl_autoload_register(static function (string $class): void {
 require APP_ROOT . '/app/helpers.php';
 
 App\Core\Config::load(APP_ROOT);
+App\Core\LocalOnly::enforceSource(APP_ROOT);
 date_default_timezone_set((string) App\Core\Config::get('timezone'));

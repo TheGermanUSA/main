@@ -18,6 +18,7 @@ final class Config
             throw new RuntimeException('Missing .env. Copy .env.example to .env and set the database credentials.');
         }
         $vars = self::parse($envPath);
+        LocalOnly::enforceConfig($vars);
         $debug = ($vars['APP_DEBUG'] ?? '0') === '1';
         self::$data = [
             'root' => $root,
