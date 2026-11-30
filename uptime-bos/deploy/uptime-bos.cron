@@ -1,0 +1,1 @@
+*/15 * * * * php /var/www/uptime-bos/bin/cron.php >> /var/log/uptime-bos-cron.log 2>&1

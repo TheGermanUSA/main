@@ -1,0 +1,3 @@
+kpi_code,period_start,period_end,actual,notes,corrective_action
+TICKETS_RESOLVED,2026-11-30,2026-12-06,188,Illustrative sample import for the current week,
+UTILIZATION,2026-11-30,2026-12-06,70,Illustrative sample import for the current week,Utilization is under target. Review scheduling before Thursday.
