@@ -1,0 +1,14 @@
+/vendor/
+/.env
+/var/cache/*
+!/var/cache/.gitkeep
+/var/rate-limit/*
+!/var/rate-limit/.gitkeep
+/var/tmp/*
+!/var/tmp/.gitkeep
+/var/data/*.json
+!/var/data/.gitkeep
+/.phpunit.cache/
+/phpunit.xml.bak
+*.log
+.DS_Store

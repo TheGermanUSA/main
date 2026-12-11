@@ -1,0 +1,14 @@
+{
+    "650": {
+        "location": "California",
+        "country": "US",
+        "timezone": "PT",
+        "in_service": "Y"
+    },
+    "415": {
+        "location": "California",
+        "country": "US",
+        "timezone": "PT",
+        "in_service": "Y"
+    }
+}

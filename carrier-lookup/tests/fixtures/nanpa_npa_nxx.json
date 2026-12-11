@@ -1,0 +1,16 @@
+{
+    "650-253": {
+        "state": "CA",
+        "ocn": "6664",
+        "company": "CELLCO PARTNERSHIP DBA VERIZON WIRELESS",
+        "rate_center": "MT VIEW",
+        "use": "AS"
+    },
+    "415-555": {
+        "state": "CA",
+        "ocn": "9999",
+        "company": "EXAMPLE CARRIER INC",
+        "rate_center": "SNFC CNTY",
+        "use": "AS"
+    }
+}
