@@ -1,0 +1,34 @@
+name: Carrier Lookup
+
+on:
+  push:
+    paths:
+      - 'carrier-lookup/**'
+      - '.github/workflows/carrier-lookup.yml'
+  pull_request:
+    paths:
+      - 'carrier-lookup/**'
+      - '.github/workflows/carrier-lookup.yml'
+
+jobs:
+  phpunit:
+    name: PHPUnit
+    runs-on: ubuntu-latest
+    defaults:
+      run:
+        working-directory: carrier-lookup
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Setup PHP
+        uses: shivammathur/setup-php@v2
+        with:
+          php-version: '8.3'
+          extensions: curl, json, mbstring, zip
+          coverage: none
+
+      - name: Install Composer dependencies
+        run: composer install --no-interaction --prefer-dist
+
+      - name: Run PHPUnit
+        run: composer test

@@ -65,6 +65,19 @@ php bin/lookup.php +442071838750 --nocache
 composer test
 ```
 
+#### What was verified how
+
+| Layer | Verification |
+| --- | --- |
+| libphonenumber (local) | **Live** — PHPUnit + CLI/UI against real library datasets |
+| NANPA assignment | **Fixtures** in `tests/fixtures/` (+ optional local sync); not a live download in CI |
+| FCC metadata | **Live** path exercised (no network; static authority fields) |
+| CRTC/CNA, Ofcom | **Skip path** unless `bin/sync-public-data.php` has populated `var/data/` |
+| All commercial HTTP adapters | **Not live-called** without credentials; PHPUnit asserts they skip cleanly when unset |
+| NPAC / portability adapter | **Requires an operator-supplied endpoint**: set both `NANP_PORTABILITY_API_URL` and `NANP_PORTABILITY_API_KEY`. There is no built-in free NPAC URL |
+
+GitHub Actions runs PHPUnit on changes under `carrier-lookup/` (see `.github/workflows/carrier-lookup.yml`).
+
 ## Architecture
 
 | Piece | Role |
